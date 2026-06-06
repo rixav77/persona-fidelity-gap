@@ -1,0 +1,126 @@
+{
+  "category": "Software",
+  "n_real_total": 136780,
+  "n_real_subsample": 500,
+  "real_cosine_stats": {
+    "mean": 0.6801794767379761,
+    "std": 0.2566249668598175,
+    "median": 0.7256888151168823,
+    "min": -0.4883463680744171,
+    "max": 1.000000238418579,
+    "q25": 0.5525970458984375,
+    "q75": 0.8703239560127258
+  },
+  "metrics": [
+    {
+      "label": "real_subsample",
+      "n_samples": 500,
+      "fpd": 2.121649077788716e-05,
+      "mmd": -6.270247454653877e-05,
+      "mmd_p_value": 0.4311377245508982,
+      "coverage": 0.96,
+      "swd": 0.00037787823270062846,
+      "cosine_mean": 0.6579857468605042,
+      "cosine_std": 0.25796064734458923
+    },
+    {
+      "label": "synthetic_dirichlet",
+      "n_samples": 500,
+      "fpd": 0.0002893576975481842,
+      "mmd": 0.01875143923382694,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.884,
+      "swd": 0.0010551527856146996,
+      "cosine_mean": 0.7869015113735246,
+      "cosine_std": 0.16973194059337784
+    },
+    {
+      "label": "synthetic_gmm",
+      "n_samples": 500,
+      "fpd": 0.00014784875962643083,
+      "mmd": 0.0004341612329898936,
+      "mmd_p_value": 0.2554890219560878,
+      "coverage": 0.5,
+      "swd": 0.0005580333056743766,
+      "cosine_mean": 0.6624802056629395,
+      "cosine_std": 0.24185514868772262
+    },
+    {
+      "label": "synthetic_prototype",
+      "n_samples": 500,
+      "fpd": 0.016562002392177807,
+      "mmd": 0.26510118999684873,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.008307613606208854,
+      "cosine_mean": 0.15525228254963294,
+      "cosine_std": 0.23956409560859065
+    },
+    {
+      "label": "llm_grounded",
+      "n_samples": 500,
+      "fpd": 0.002641218198440829,
+      "mmd": 0.47792027021384265,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.088,
+      "swd": 0.0032005234150851974,
+      "cosine_mean": 0.9765252470970154,
+      "cosine_std": 0.025738747790455818
+    },
+    {
+      "label": "random_baseline",
+      "n_samples": 500,
+      "fpd": 0.004734373680578975,
+      "mmd": 0.036255624258163976,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.0015962177498713888,
+      "cosine_mean": 0.6035521071570865,
+      "cosine_std": 0.05299472412833594
+    }
+  ],
+  "fgi": [
+    {
+      "label": "real_subsample",
+      "fgi_fpd": 0.0,
+      "fgi_mmd": 0.0,
+      "fgi_swd": 0.0,
+      "fgi_coverage": 0.0
+    },
+    {
+      "label": "synthetic_dirichlet",
+      "fgi_fpd": 0.05689205684684868,
+      "fgi_mmd": 0.5180343755051993,
+      "fgi_swd": 0.5558996842578369,
+      "fgi_coverage": 0.07916666666666662
+    },
+    {
+      "label": "synthetic_gmm",
+      "fgi_fpd": 0.02686782208804031,
+      "fgi_mmd": 0.013680798435268397,
+      "fgi_swd": 0.14786935040251015,
+      "fgi_coverage": 0.47916666666666663
+    },
+    {
+      "label": "synthetic_prototype",
+      "fgi_fpd": 3.5094916709319426,
+      "fgi_mmd": 7.301104327380049,
+      "fgi_swd": 6.508641689570025,
+      "fgi_coverage": 1.0
+    },
+    {
+      "label": "llm_grounded",
+      "fgi_fpd": 0.5558910093922659,
+      "fgi_mmd": 13.160930463734397,
+      "fgi_swd": 2.316796871974852,
+      "fgi_coverage": 0.9083333333333333
+    },
+    {
+      "label": "random_baseline",
+      "fgi_fpd": 1.0,
+      "fgi_mmd": 1.0,
+      "fgi_swd": 1.0,
+      "fgi_coverage": 1.0
+    }
+  ]
+}

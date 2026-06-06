@@ -1,0 +1,19 @@
+\section{Experimental Setup}\label{sec:experiments}
+
+\paragraph{Datasets.}
+We evaluate on the Amazon Reviews 2023 corpus \citep{hou2024bridging,ni2019justifying} using the 5-core extension. We construct four splits: Musical\_Instruments (50,684 users, 16,844 items), Software (136,780 users), Video\_Games (88,779 users), and Combined (267,967 users), the concatenation. Per-user interactions are ordered by timestamp and partitioned 80/10/10 chronologically into encoder training, validation, and held-out evaluation pools. Per-split mean / std of the real intra-user pairwise cosine are 0.715 / 0.237 (Combined), 0.752 / 0.245 (Musical\_Instruments), 0.680 / 0.257 (Software), 0.665 / 0.274 (Video\_Games).
+
+\paragraph{Models.}
+We test two open-weights instruction-tuned LLMs: meta-llama/Llama-3.1-8B-Instruct \citep{dubey2024llama3} and Qwen/Qwen3-4B-Instruct-2507 \citep{yang2025qwen3}, both served via vLLM \citep{kwon2023efficient} on a single 24 GB GPU with FP16 weights. Persona generation uses temperature 0.9, top-$p$ 0.95, 512-token cap; SSR item rating uses temperature 0.1, top-$p$ 0.95, 8-token cap, since only integers in $\{1,2,3,4,5\}$ are valid. Both LLMs share identical prompts and decoding parameters.
+
+\paragraph{Synthetic baselines.}
+To separate the LLM-persona fidelity gap from generic distribution-matching difficulty, we include three classical samplers that operate on the same $\mathbb{R}^d$ preference space as real users.
+\begin{itemize}
+\item \textit{Dirichlet interpolation}: $\mathbf{u}_{\text{syn}} = \sum_{j=1}^{n_{\text{anchor}}} \alpha_j \mathbf{u}_{i_j}$ with $\boldsymbol{\alpha}\sim\mathrm{Dir}(\beta=1)$ and $n_{\text{anchor}}=3$. Anchors are drawn uniformly from real users.
+\item \textit{Gaussian Mixture sampler}: a 16-component diagonal-covariance GMM fit to the real-user embedding cloud and then resampled.
+\item \textit{Prototype perturbation}: a Dirichlet-sampled mixture over the $K$ learned prototypes, plus isotropic Gaussian noise with $\sigma=0.01$.
+\end{itemize}
+None of the three uses the LLM, so they isolate how much of the gap comes from population geometry versus the persona-prompting and SSR pipeline.
+
+\paragraph{Implementation details.}
+We sample 500 grounded personas per (split, model) pair, each paired with a real user with at least 10 reviews. Each persona rates 100 stratified probe items (head/torso/tail by popularity, $k$-means diversified inside each band); we recover the persona embedding via 200 Adam steps on BPR with encoder projectors frozen. Real-user fidelity baselines come from 500 bootstrap resamples of held-out users; the moment-matched random Gaussian baseline draws coordinates from $\mathcal{N}(\mu_d, \sigma_d^2)$. Distributional metrics are mean over five resamples of size 500; MMD permutation test uses $B=500$. The encoder uses $K=4$ prototypes and $d=128$. Hyperparameters are in \cref{app:hparams}.

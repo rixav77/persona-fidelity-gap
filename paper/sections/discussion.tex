@@ -1,0 +1,15 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Why the gap persists despite grounding}
+
+Behavioral grounding feeds the LLM a prose summary of a user's top-rated items, then asks it to re-rate stratified probes at $T{=}0.1$. Two losses compose: the rendered profile is a lossy summary, dropping rare items from the top-20 window; and the LLM's rating function inherits modal regularities that low-temperature SSR compresses further. Text-diversity collapse under RLHF and many-shot prompting is documented \citep{padmakumar2024does, kirk2024understanding}; we extend it to preference-geometry collapse. The high paired rank accuracy (\cref{tab:headline}) confirms the LLM reads the seed user faithfully at the item level; population shrinkage is a joint consequence of the text bottleneck and mode-seeking rating function.
+
+\subsection{Implications for persona-based alignment and evaluation}
+
+Pluralistic-alignment work \citep{sorensen2024roadmap, kirk2024prism} and persona-based reward modeling \citep{zollo2025personalllm, lee2024aligning, chen2025pal} take persona variability for granted. Even with grounding, populations occupy a thin slice of real preference space (intra-cosine 0.94 to 0.99 vs 0.56 to 0.68), reaching only 4.6 to 9.4 percent PRDC Coverage. Pipelines training on simulated populations risk over-fitting the central region and under-representing tails \citep{casper2023open}. Item-level metrics mask this by rewarding local agreement without penalizing global homogeneity; evaluations should report distributional fidelity alongside per-user accuracy, with FGI as a practical anchor.
+
+\subsection{Limitations}
+
+(L1) The gap is calibrated to our embedding space; a different encoder would give numerically different gaps, though the ordering real $\gg$ Dirichlet, GMM, grounded LLM $\gg$ random, free-form LLM is preserved.
+(L2) We use Amazon Reviews, with commercial bias and narrow rating granularity \citep{hou2024bridging, ni2019justifying}; whether the gap holds for political opinions or conversation is open, and PRISM \citep{kirk2024prism} is a candidate for replication.
+(L3) We test two open-weights LLMs at modest scale. Frontier closed models could in principle close the gap; our cross-model consistency (\cref{tab:headline}) is suggestive, not conclusive, evidence that scale alone will not.

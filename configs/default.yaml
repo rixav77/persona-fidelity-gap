@@ -1,0 +1,40 @@
+data:
+  category: "All_Beauty"
+  data_dir: "data/categories"
+  cache_dir: "data/embeddings"
+  max_pairs_per_user: 50
+  min_rating_diff: 1.0
+
+model:
+  d_text: 384
+  d_pref: 128
+  K: 4
+  proj_hidden: 256
+  proj_layers: 2
+  dropout: 0.0
+  score_type: "angle"
+  sfx_temperature: 1.0
+
+training:
+  loss_type: "ce"
+  loss_margin: 1.0
+  loss_gamma: 5.0
+  lr_proj: 1.0e-4
+  lr_w: 5.0e-3
+  lr_logit_scale: 0.1
+  wd_proj: 0.01
+  wd_w: 0.0
+  batch_size: 512
+  max_epochs: 20
+  patience: 5
+  num_workers: 4
+  gpu: 0
+  precision: "16-mixed"
+  warmup_ratio: 0.1
+  gradient_clip_val: 1.0
+  seed: 42
+
+wandb:
+  project: "userforge"
+  entity: null
+  enabled: true

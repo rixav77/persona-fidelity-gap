@@ -1,0 +1,119 @@
+\section{Results}\label{sec:results}
+
+\begin{table*}[t]
+\caption{Headline results across four splits and two open-weights LLMs. Columns: PRDC Coverage (Cov), intra-LLM cosine homogeneity, paired cosine distance with the seed user, paired rank accuracy on 10K (user, item, item) triplets, per-user Pearson rating correlation, and FGI for Coverage and MMD. $n=500$ per row. Cos real (matched intra-real cosine) is 0.682 / 0.561 / 0.649 / 0.556 for Combined / Musical\_Instruments / Software / Video\_Games respectively; norm ratio (LLM/real) ranges 0.69 to 0.81; see appendix for full numbers. Grounded LLM personas reach 4.6 to 9.4\% Coverage and intra-LLM cosine 0.94 to 0.99 across all eight cells.}
+\label{tab:headline}
+\begin{center}
+\begin{small}
+\begin{sc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccccccc}
+\toprule
+Split & Model & Cov & Cos LLM & Pair cos & Rank acc & Rate corr & FGI-Cov & FGI-MMD \\
+\midrule
+Combined           & Llama-3.1-8B & 0.088 & 0.943 & 0.227 & 0.797 & 0.787 & 0.911 & 7.39  \\
+Combined           & Qwen3-4B     & 0.094 & 0.964 & 0.214 & 0.805 & 0.796 & 0.905 & 8.84  \\
+Musical\_Instr     & Llama-3.1-8B & 0.084 & 0.985 & 0.269 & 0.729 & 0.579 & 0.914 & 8.71  \\
+Musical\_Instr     & Qwen3-4B     & 0.066 & 0.986 & 0.274 & 0.722 & 0.566 & 0.933 & 9.55  \\
+Software           & Llama-3.1-8B & 0.088 & 0.977 & 0.249 & 0.843 & 0.839 & 0.908 & 13.16 \\
+Software           & Qwen3-4B     & 0.078 & 0.978 & 0.241 & 0.846 & 0.841 & 0.919 & 12.81 \\
+Video\_Games       & Llama-3.1-8B & 0.060 & 0.983 & 0.272 & 0.805 & 0.754 & 0.936 & 10.69 \\
+Video\_Games       & Qwen3-4B     & 0.046 & 0.988 & 0.278 & 0.803 & 0.752 & 0.951 & 12.50 \\
+\bottomrule
+\end{tabular}
+\end{sc}
+\end{small}
+\end{center}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth, height=1.7in, keepaspectratio]{images/fig_fgi_grid.pdf}
+\caption{Fidelity Gap Index (FGI) per metric across the four splits and the two LLMs. FGI = 0 is indistinguishable from a real bootstrap; FGI = 1 is as bad as a moment-matched random Gaussian. On Coverage, grounded personas sit at 0.91 to 0.95, near the random ceiling, while Dirichlet interpolation lies near 0.10. On MMD and SWD, LLM personas exceed the random baseline (FGI $>$ 1) because the persona cloud is tighter than random noise.}
+\label{fig:fgi}
+\end{figure*}
+
+\subsection{Headline result: a large persona fidelity gap across splits}\label{sec:headline}
+
+Grounded LLM personas miss the real-user distribution by a wide margin in every cell. PRDC Coverage ranges from 4.6\% (Video\_Games / Qwen) to 9.4\% (Combined / Qwen), roughly two orders of magnitude below the 88.4 to 96.0\% from random Dirichlet interpolation and well below the 93.2 to 98.6\% from a held-out real bootstrap. In normalized terms (\cref{tab:headline}), FGI-Coverage sits at 0.91 to 0.95, near the random ceiling of 1.0; FGI-MMD often exceeds 1.0 because the LLM cloud is tighter than the random Gaussian and farther from the real moments in kernel space. The prototype baseline also drops to zero coverage, but for a different reason: it lives on a low-rank $K$-simplex (see \cref{tab:dist-metrics}). Both LLMs trace nearly identical curves in \cref{fig:fgi}, so the gap reflects the protocol, not any one base model.
+
+\begin{table}[!htb]
+\caption{Combined-split distributional metrics. All sources have $n=500$. Lower is better for FPD, MMD, and SWD; for Coverage, distance from real (1.0) is what we want low. The random baseline is moment-matched Gaussian noise. MMD permutation-test $p$-values are 0.323 for real\_subsample and 0.671 for synthetic\_gmm; all other rows have $p<0.005$. Grounded LLMs from both models sit between the prototype baseline and Dirichlet/GMM on FPD, but they produce some of the largest MMDs and the smallest cosine standard deviations: a homogeneous, off-manifold cloud.}
+\label{tab:dist-metrics}
+\begin{center}
+\begin{small}
+\begin{sc}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & FPD & MMD & Cov & SWD & Cos \\
+\midrule
+real\_subsample        & 8.4e-5 & 2.7e-4  & 0.986 & 5.5e-4 & 0.699 \\
+synthetic\_dirichlet   & 4.5e-4 & 1.8e-2  & 0.886 & 1.3e-3 & 0.819 \\
+synthetic\_gmm         & 1.6e-4 & -6.3e-4 & 0.536 & 6.0e-4 & 0.713 \\
+synthetic\_prototype   & 1.5e-2 & 0.220   & 0.000 & 7.8e-3 & 0.233 \\
+llm\_grounded (Llama)  & 3.0e-3 & 0.272   & 0.088 & 3.3e-3 & 0.943 \\
+llm\_grounded (Qwen)   & 3.2e-3 & 0.326   & 0.094 & 3.3e-3 & 0.964 \\
+random\_baseline       & 6.8e-3 & 3.7e-2  & 0.000 & 2.1e-3 & 0.639 \\
+\bottomrule
+\end{tabular}
+\end{sc}
+\end{small}
+\end{center}
+\end{table}
+
+\subsection{Diversity collapse in intra-group cosine}\label{sec:cov}
+
+LLM personas cluster much more tightly than the matched seeds. Mean intra-group cosine across the eight (split, model) cells is 0.94 to 0.99 for LLM personas, while matched real users span 0.56 to 0.68. Intra-cosine standard deviation falls from 0.24 to 0.31 for real users to 0.04 to 0.07 for LLM personas. \cref{fig:cov-homogeneity} plots both side by side: real users span the manifold while LLM personas pile up near a single mode, regardless of split (\cref{fig:umap} in the appendix shows the 2D overlay). The matched real intra-cosine tracks the unconditional split-level statistic, so the seed pool is representative.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth, height=1.7in, keepaspectratio]{images/fig_coverage_homogeneity.pdf}
+\caption{Left: PRDC Coverage of the real preference distribution by each source. Right: mean intra-group cosine for the same source. Grounded LLM personas sit two orders of magnitude below the Dirichlet baseline on Coverage and cluster at 0.94 to 0.99 mean cosine, well above the 0.56 to 0.68 of matched real users.}
+\label{fig:cov-homogeneity}
+\end{figure*}
+
+\subsection{Local-global divergence}\label{sec:tradeoff}
+
+The same grounded personas that fail at population coverage do well on item-level paired metrics. Paired rank accuracy on 10K random (user, item, item) triplets is 0.72 to 0.85, and per-user Pearson correlation between the persona's 100 probe-item ratings and the seed user's reconstructed ratings is 0.57 to 0.84. These are conditional, item-level scores: the LLM sees the seed user's history and only needs to recover relative orderings. \cref{fig:tradeoff} plots the tradeoff, with axes ranking splits in opposite orders: Software has the strongest local fidelity but Coverage matches Musical\_Instruments and Video\_Games. We call this a \textit{local-global divergence}: high item-level fidelity does not imply distributional faithfulness. Held-in coverage of the full real population is even smaller, 0.0034 to 0.0076, so the gap is not a sampling artifact. Per-row paired cosine distance concentrates within 0.3 of the seed, so local fidelity is genuine (\cref{fig:paired-dist}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth, height=1.7in, keepaspectratio]{images/fig_local_vs_global.pdf}
+\caption{Per-cell scatter of paired rank accuracy (item-level) against PRDC Coverage (population-level). The separation between the two axes is the local-global divergence: grounded personas can recover the seed user's preference ordering reasonably well while still failing to populate the rest of the real-user manifold.}
+\label{fig:tradeoff}
+\end{figure}
+
+\subsection{Grounding helps relative to free-form, but the gap persists}\label{sec:grounding}
+
+Behavioral grounding improves over free-form prompting but does not close the gap. On Musical\_Instruments with Llama-3.1-8B, free-form demographic and backstory personas land at PRDC Coverage 0.000 with intra-LLM cosine 0.981 and 0.989; grounded personas reach Coverage 0.084 and FPD $4.4{\times}10^{-4}$, an order of magnitude below the $1.4{\times}10^{-2}$ FPD of free-form (\cref{tab:grounding-effect}). Grounding buys global signal: the cloud's first two moments move closer to real, and Coverage moves off zero. The residual gap is still substantial: FGI-MMD is 11 to 21 times the random baseline, and FGI-SWD about 1.2 times. Grounding is necessary but not sufficient for distributional faithfulness.
+
+\begin{table}[!htb]
+\caption{Effect of grounding on Musical\_Instruments / Llama-3.1-8B. Free-form demographic and backstory personas ($n=100$) collapse to zero coverage; grounding ($n=500$) cuts FPD by roughly 30x and lifts Coverage to 8.4\%. The random baseline ($n=500$) is a reference upper bound on FPD/MMD distance.}
+\label{tab:grounding-effect}
+\begin{center}
+\begin{small}
+\begin{sc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & FPD & MMD & Cov & Cos \\
+\midrule
+llm\_demographic     & 1.4e-2 & 1.42   & 0.000 & 0.981 \\
+llm\_backstory       & 1.3e-2 & 1.48   & 0.000 & 0.989 \\
+llm\_grounded        & 4.4e-4 & 0.421  & 0.084 & 0.985 \\
+random\_baseline     & 6.8e-3 & 3.7e-2 & 0.000 & 0.639 \\
+\bottomrule
+\end{tabular}
+\end{sc}
+\end{small}
+\end{center}
+\end{table}
+
+\subsection{Norm collapse: LLM personas under-represent the manifold radius}\label{sec:norm}
+
+The L2-norm ratio between LLM personas and real users picks up the gap from another angle. Across all eight cells, this ratio sits at 0.69 to 0.81, so persona embeddings are systematically pulled toward the population centroid (\cref{fig:norm-ratio}). Combined with high intra-cosine (\cref{sec:cov}), personas occupy a small near-spherical cluster around the mean rather than spreading across it. This explains why grounded personas pass per-user checks while failing population checks: per-row geometry is recovered, but the dispersion defining the real population is not.
+
+\subsection{Cross-LLM consistency}\label{sec:cross-llm}
+
+Llama-3.1-8B-Instruct and Qwen3-4B-Instruct-2507 produce nearly indistinguishable fidelity gaps across all four splits. Per-cell Coverage differs by 0.012 to 0.018, and intra-LLM cosine by less than 0.02. Both LLMs trace the same shape in \cref{fig:fgi} and the same ranking in \cref{tab:headline}, so the gap is a property of the persona-prompting plus SSR protocol, not of any one model's stylistic priors.

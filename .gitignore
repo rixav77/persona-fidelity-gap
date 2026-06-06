@@ -1,0 +1,74 @@
+# Large data and model files
+data/
+checkpoints/
+wandb/
+lightning_logs/
+logs/
+
+# Post-workshop work
+track_A/
+track_B/
+2-06-26_atul_analysis_ignore/
+
+# Internal / personal
+archive/
+tasks/
+phases/
+commands.sh
+run_ablation.sh
+run_pipeline_all.sh
+extract_missing.sh
+github.copilot-chat*.vsix
+paper_guide.txt
+text_persona_generation.md
+persona_generation.md
+implementation.md
+
+# Personal run instructions
+scripts/SCREEN_INSTRUCTIONS*.md
+
+# Results we don't want
+results/ablation_eval/
+**/test_run_report.html
+**/test_run_report.md
+
+# Paper internals
+paper/CONTEXT.md
+paper/PLAN.md
+paper/pluralistic_allign.zip
+paper/example_paper.tex
+paper/example_paper.pdf
+paper/example_paper.bib
+paper/icml_numpapers.pdf
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Slurm logs
+*.out
+*.err
+
+# Tool-generated
+docs/

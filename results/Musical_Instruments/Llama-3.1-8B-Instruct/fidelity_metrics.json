@@ -1,0 +1,180 @@
+{
+  "category": "Musical_Instruments",
+  "n_real_total": 50684,
+  "n_real_subsample": 500,
+  "real_cosine_stats": {
+    "mean": 0.7517251968383789,
+    "std": 0.24494491517543793,
+    "median": 0.7989805340766907,
+    "min": -0.6748060584068298,
+    "max": 0.9999998211860657,
+    "q25": 0.614780068397522,
+    "q75": 0.9650558829307556
+  },
+  "metrics": [
+    {
+      "label": "real_subsample",
+      "n_samples": 500,
+      "fpd": 6.006881334779706e-06,
+      "mmd": 0.0002600020577101514,
+      "mmd_p_value": 0.2954091816367265,
+      "coverage": 0.978,
+      "swd": 0.00017037799483614978,
+      "cosine_mean": 0.7271521091461182,
+      "cosine_std": 0.25364813208580017
+    },
+    {
+      "label": "synthetic_dirichlet",
+      "n_samples": 500,
+      "fpd": 4.2129163680451404e-05,
+      "mmd": 0.003185313821907343,
+      "mmd_p_value": 0.011976047904191617,
+      "coverage": 0.96,
+      "swd": 0.00041285838260173843,
+      "cosine_mean": 0.8047373392969095,
+      "cosine_std": 0.17735025548408978
+    },
+    {
+      "label": "synthetic_gmm",
+      "n_samples": 500,
+      "fpd": 0.00013257022211914246,
+      "mmd": 0.009394447502364067,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.156,
+      "swd": 0.0005325554047084401,
+      "cosine_mean": 0.6849111952516417,
+      "cosine_std": 0.2195501090982919
+    },
+    {
+      "label": "synthetic_prototype",
+      "n_samples": 500,
+      "fpd": 0.03117812571066866,
+      "mmd": 0.4060152397963622,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.012266470314470737,
+      "cosine_mean": 0.031490222878488815,
+      "cosine_std": 0.33816110296104007
+    },
+    {
+      "label": "llm_demographic",
+      "n_samples": 100,
+      "fpd": 0.013802093473435648,
+      "mmd": 1.417217150165007,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.008109000647220005,
+      "cosine_mean": 0.9812958429258545,
+      "cosine_std": 0.02302999074168328
+    },
+    {
+      "label": "llm_backstory",
+      "n_samples": 100,
+      "fpd": 0.013469875816505788,
+      "mmd": 1.4839560190720775,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.00798522086701758,
+      "cosine_mean": 0.9893055698730074,
+      "cosine_std": 0.011635468465809148
+    },
+    {
+      "label": "llm_grounded",
+      "n_samples": 500,
+      "fpd": 0.0004426897820097276,
+      "mmd": 0.42108918218508584,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.084,
+      "swd": 0.0011759014858311468,
+      "cosine_mean": 0.9850925803184509,
+      "cosine_std": 0.0447419211268425
+    },
+    {
+      "label": "llm_all",
+      "n_samples": 200,
+      "fpd": 0.01361987053062672,
+      "mmd": 1.5773979963070177,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.008026698880985776,
+      "cosine_mean": 0.9848235560631521,
+      "cosine_std": 0.018721899282743974
+    },
+    {
+      "label": "random_baseline",
+      "n_samples": 500,
+      "fpd": 0.001110907902430168,
+      "mmd": 0.04857349977425507,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.0010081902927875223,
+      "cosine_mean": 0.6146209400422392,
+      "cosine_std": 0.051324760743221
+    }
+  ],
+  "fgi": [
+    {
+      "label": "real_subsample",
+      "fgi_fpd": 0.0,
+      "fgi_mmd": 0.0,
+      "fgi_swd": 0.0,
+      "fgi_coverage": 0.0
+    },
+    {
+      "label": "synthetic_dirichlet",
+      "fgi_fpd": 0.03269277668859461,
+      "fgi_mmd": 0.06054854031393014,
+      "fgi_swd": 0.28942089816359134,
+      "fgi_coverage": 0.018404907975460138
+    },
+    {
+      "label": "synthetic_gmm",
+      "fgi_fpd": 0.1145472204006917,
+      "fgi_mmd": 0.1890661176767964,
+      "fgi_swd": 0.43228944091402144,
+      "fgi_coverage": 0.8404907975460122
+    },
+    {
+      "label": "synthetic_prototype",
+      "fgi_fpd": 28.212589394143322,
+      "fgi_mmd": 8.398382582838781,
+      "fgi_swd": 14.437711584339452,
+      "fgi_coverage": 1.0
+    },
+    {
+      "label": "llm_demographic",
+      "fgi_fpd": 12.486264677738788,
+      "fgi_mmd": 29.32839092753289,
+      "fgi_swd": 9.475419102578774,
+      "fgi_coverage": 1.0
+    },
+    {
+      "label": "llm_backstory",
+      "fgi_fpd": 12.185588281765778,
+      "fgi_mmd": 30.70976201555941,
+      "fgi_swd": 9.327677441940596,
+      "fgi_coverage": 1.0
+    },
+    {
+      "label": "llm_grounded",
+      "fgi_fpd": 0.3952235470305065,
+      "fgi_mmd": 8.710385296390228,
+      "fgi_swd": 1.2001775259848937,
+      "fgi_coverage": 0.9141104294478528
+    },
+    {
+      "label": "llm_all",
+      "fgi_fpd": 12.321342264482013,
+      "fgi_mmd": 32.64383803264192,
+      "fgi_swd": 9.377184967754692,
+      "fgi_coverage": 1.0
+    },
+    {
+      "label": "random_baseline",
+      "fgi_fpd": 1.0,
+      "fgi_mmd": 1.0,
+      "fgi_swd": 1.0,
+      "fgi_coverage": 1.0
+    }
+  ]
+}

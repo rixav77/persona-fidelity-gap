@@ -1,0 +1,126 @@
+{
+  "category": "Musical_Instruments",
+  "n_real_total": 50684,
+  "n_real_subsample": 500,
+  "real_cosine_stats": {
+    "mean": 0.7517251968383789,
+    "std": 0.24494491517543793,
+    "median": 0.7989805340766907,
+    "min": -0.6748060584068298,
+    "max": 0.9999998211860657,
+    "q25": 0.614780068397522,
+    "q75": 0.9650558829307556
+  },
+  "metrics": [
+    {
+      "label": "real_subsample",
+      "n_samples": 500,
+      "fpd": 6.006881334779706e-06,
+      "mmd": 0.0002600020577101514,
+      "mmd_p_value": 0.2954091816367265,
+      "coverage": 0.978,
+      "swd": 0.00017037799483614978,
+      "cosine_mean": 0.7271521091461182,
+      "cosine_std": 0.25364813208580017
+    },
+    {
+      "label": "synthetic_dirichlet",
+      "n_samples": 500,
+      "fpd": 4.2129163680451404e-05,
+      "mmd": 0.003185313821907343,
+      "mmd_p_value": 0.011976047904191617,
+      "coverage": 0.96,
+      "swd": 0.00041285838260173843,
+      "cosine_mean": 0.8047373392969095,
+      "cosine_std": 0.17735025548408978
+    },
+    {
+      "label": "synthetic_gmm",
+      "n_samples": 500,
+      "fpd": 0.00013257022211914246,
+      "mmd": 0.009394447502364067,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.156,
+      "swd": 0.0005325554047084401,
+      "cosine_mean": 0.6849111952516417,
+      "cosine_std": 0.2195501090982919
+    },
+    {
+      "label": "synthetic_prototype",
+      "n_samples": 500,
+      "fpd": 0.03117812571066866,
+      "mmd": 0.4060152397963622,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.012266470314470737,
+      "cosine_mean": 0.031490222878488815,
+      "cosine_std": 0.33816110296104007
+    },
+    {
+      "label": "llm_grounded",
+      "n_samples": 500,
+      "fpd": 0.0005086084254532718,
+      "mmd": 0.46151384150378305,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.066,
+      "swd": 0.0012058346602917887,
+      "cosine_mean": 0.9862445592880249,
+      "cosine_std": 0.01924443617463112
+    },
+    {
+      "label": "random_baseline",
+      "n_samples": 500,
+      "fpd": 0.001110907902430168,
+      "mmd": 0.04857349977425507,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.0010081902927875223,
+      "cosine_mean": 0.6146209400422392,
+      "cosine_std": 0.051324760743221
+    }
+  ],
+  "fgi": [
+    {
+      "label": "real_subsample",
+      "fgi_fpd": 0.0,
+      "fgi_mmd": 0.0,
+      "fgi_swd": 0.0,
+      "fgi_coverage": 0.0
+    },
+    {
+      "label": "synthetic_dirichlet",
+      "fgi_fpd": 0.03269277668859461,
+      "fgi_mmd": 0.06054854031393014,
+      "fgi_swd": 0.28942089816359134,
+      "fgi_coverage": 0.018404907975460138
+    },
+    {
+      "label": "synthetic_gmm",
+      "fgi_fpd": 0.1145472204006917,
+      "fgi_mmd": 0.1890661176767964,
+      "fgi_swd": 0.43228944091402144,
+      "fgi_coverage": 0.8404907975460122
+    },
+    {
+      "label": "synthetic_prototype",
+      "fgi_fpd": 28.212589394143322,
+      "fgi_mmd": 8.398382582838781,
+      "fgi_swd": 14.437711584339452,
+      "fgi_coverage": 1.0
+    },
+    {
+      "label": "llm_grounded",
+      "fgi_fpd": 0.4548837719601505,
+      "fgi_mmd": 9.547100939622446,
+      "fgi_swd": 1.2359053071762596,
+      "fgi_coverage": 0.9325153374233128
+    },
+    {
+      "label": "random_baseline",
+      "fgi_fpd": 1.0,
+      "fgi_mmd": 1.0,
+      "fgi_swd": 1.0,
+      "fgi_coverage": 1.0
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+torch>=2.1
+pytorch-lightning>=2.1
+sentence-transformers>=2.2
+wandb
+omegaconf
+pandas
+numpy
+pyarrow
+pyyaml
+tqdm
+scikit-learn

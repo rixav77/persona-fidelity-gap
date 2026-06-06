@@ -1,0 +1,318 @@
+\section{Hyperparameters and Implementation Details}\label{app:hparams}
+
+\cref{tab:hparams-encoder} gives the preference-encoder hyperparameters used to embed the roughly 268K real Amazon-Reviews users. \cref{tab:hparams-ssr} covers the persona-embedder and SSR settings, and \cref{tab:hparams-syn} covers the synthetic-baseline settings.
+
+\begin{table}[ht]
+\caption{Encoder hyperparameters used to learn $u_i^{*} \in \mathbb{R}^{d}$.}
+\label{tab:hparams-encoder}
+\begin{center}
+\begin{small}
+\begin{sc}
+\begin{tabular}{ll}
+\toprule
+Hyperparameter & Value \\
+\midrule
+Number of prototypes $K$ & 4 \\
+Output dimension $d$ & 128 \\
+Projector hidden width & 256 \\
+Projector hidden layers & 2 \\
+Dropout & 0.1 \\
+Score type & cosine \\
+Logit-scale init & $\log(1/0.07)$ \\
+Loss & cross-entropy on pairs \\
+Projector lr & $1\times 10^{-4}$ \\
+Mixture-weight lr ($\mathbf{w}$) & $5\times 10^{-3}$ \\
+Logit-scale lr & $0.1$ \\
+Weight decay & $0.01$ \\
+Batch size & 512 \\
+Max epochs & 20 \\
+Patience (early stop) & 5 \\
+LR scheduler & OneCycleLR \\
+Warmup fraction & $10\%$ \\
+Precision & fp16-mixed \\
+Gradient clip & 1.0 \\
+Seed & 42 \\
+\bottomrule
+\end{tabular}
+\end{sc}
+\end{small}
+\end{center}
+\end{table}
+
+\begin{table}[ht]
+\caption{SSR and persona-embedder hyperparameters.}
+\label{tab:hparams-ssr}
+\begin{center}
+\begin{small}
+\begin{sc}
+\begin{tabular}{ll}
+\toprule
+Hyperparameter & Value \\
+\midrule
+Probe items per persona & 100 \\
+Head/torso/tail ratio & 20 / 40 / 40 \\
+Persona-embedding optimizer & Adam \\
+Persona-embedding steps & 200 \\
+Persona-embedding lr & $0.01$ \\
+Persona generation $T$ & $0.9$ \\
+Persona generation top-$p$ & $0.95$ \\
+Persona generation cap & 512 tokens \\
+SSR rating $T$ & $0.1$ \\
+SSR rating top-$p$ & $0.95$ \\
+SSR rating cap & 8 tokens \\
+Pair mining threshold & $|r_a - r_b| \geq 1$ \\
+\bottomrule
+\end{tabular}
+\end{sc}
+\end{small}
+\end{center}
+\end{table}
+
+\begin{table}[ht]
+\caption{Synthetic-baseline hyperparameters.}
+\label{tab:hparams-syn}
+\begin{center}
+\begin{small}
+\begin{sc}
+\begin{tabular}{ll}
+\toprule
+Hyperparameter & Value \\
+\midrule
+Dirichlet concentration $\beta$ & $1.0$ \\
+Dirichlet anchors $n_{\mathrm{anchor}}$ & 3 \\
+GMM components $K_{\mathrm{GMM}}$ & 16 \\
+GMM covariance type & full \\
+Prototype perturbation $\sigma$ & $0.01$ \\
+Subsample size per draw & 500 \\
+Resamples for distributional metrics & 5 \\
+MMD permutations $B$ & 500 \\
+\bottomrule
+\end{tabular}
+\end{sc}
+\end{small}
+\end{center}
+\end{table}
+
+\section{Cross-split distributional metrics}\label{app:cross-split}
+
+The full distributional metric panel on the three single-category splits is in \cref{tab:cross-mi}, \cref{tab:cross-software}, and \cref{tab:cross-vg}. Column structure mirrors Table 2 in the main body; each row is averaged over five resamples of size 500, and the $\texttt{MMD~p}$ column reports a permutation $p$-value with $B=500$ permutations.
+
+\begin{table}[ht]
+\caption{Musical\_Instruments split distributional metrics. n=500 per row.}
+\label{tab:cross-mi}
+\begin{center}
+\begin{small}
+\begin{sc}
+\begin{tabular}{lcccccc}
+\toprule
+Method & FPD & MMD & MMD p & Cov. & SWD & Cos mean \\
+\midrule
+real\_subsample & 6.0e-06 & 2.6e-04 & 0.295 & 0.978 & 1.7e-04 & 0.727 \\
+synthetic\_dirichlet & 4.2e-05 & 3.19e-03 & 0.012 & 0.960 & 4.13e-04 & 0.805 \\
+synthetic\_gmm & 1.33e-04 & 9.39e-03 & 0.002 & 0.156 & 5.33e-04 & 0.685 \\
+synthetic\_prototype & 3.12e-02 & 0.406 & 0.002 & 0.000 & 1.23e-02 & 0.031 \\
+llm\_grounded (Llama) & 4.43e-04 & 0.421 & 0.002 & 0.084 & 1.18e-03 & 0.985 \\
+llm\_grounded (Qwen) & 5.09e-04 & 0.462 & 0.002 & 0.066 & 1.21e-03 & 0.986 \\
+random\_baseline & 1.11e-03 & 4.86e-02 & 0.002 & 0.000 & 1.01e-03 & 0.615 \\
+\bottomrule
+\end{tabular}
+\end{sc}
+\end{small}
+\end{center}
+\end{table}
+
+\begin{table}[ht]
+\caption{Software split distributional metrics. n=500 per row.}
+\label{tab:cross-software}
+\begin{center}
+\begin{small}
+\begin{sc}
+\begin{tabular}{lcccccc}
+\toprule
+Method & FPD & MMD & MMD p & Cov. & SWD & Cos mean \\
+\midrule
+real\_subsample & 2.12e-05 & -6.27e-05 & 0.431 & 0.960 & 3.78e-04 & 0.658 \\
+synthetic\_dirichlet & 2.89e-04 & 1.88e-02 & 0.002 & 0.884 & 1.06e-03 & 0.787 \\
+synthetic\_gmm & 1.48e-04 & 4.34e-04 & 0.255 & 0.500 & 5.58e-04 & 0.662 \\
+synthetic\_prototype & 1.66e-02 & 0.265 & 0.002 & 0.000 & 8.31e-03 & 0.155 \\
+llm\_grounded (Llama) & 2.64e-03 & 0.478 & 0.002 & 0.088 & 3.20e-03 & 0.977 \\
+llm\_grounded (Qwen) & 2.64e-03 & 0.465 & 0.002 & 0.078 & 3.18e-03 & 0.978 \\
+random\_baseline & 4.73e-03 & 3.63e-02 & 0.002 & 0.000 & 1.60e-03 & 0.604 \\
+\bottomrule
+\end{tabular}
+\end{sc}
+\end{small}
+\end{center}
+\end{table}
+
+\begin{table}[ht]
+\caption{Video\_Games split distributional metrics. n=500 per row.}
+\label{tab:cross-vg}
+\begin{center}
+\begin{small}
+\begin{sc}
+\begin{tabular}{lcccccc}
+\toprule
+Method & FPD & MMD & MMD p & Cov. & SWD & Cos mean \\
+\midrule
+real\_subsample & 2.93e-05 & -2.40e-04 & 0.505 & 0.932 & 2.92e-04 & 0.675 \\
+synthetic\_dirichlet & 1.47e-04 & 1.40e-02 & 0.002 & 0.906 & 6.61e-04 & 0.767 \\
+synthetic\_gmm & 1.60e-04 & 6.85e-04 & 0.186 & 0.280 & 4.90e-04 & 0.667 \\
+synthetic\_prototype & 2.65e-02 & 0.371 & 0.002 & 0.000 & 1.09e-02 & 0.051 \\
+llm\_grounded (Llama) & 1.19e-03 & 0.368 & 0.002 & 0.060 & 1.80e-03 & 0.983 \\
+llm\_grounded (Qwen) & 1.28e-03 & 0.430 & 0.002 & 0.046 & 1.93e-03 & 0.988 \\
+random\_baseline & 2.25e-03 & 3.42e-02 & 0.002 & 0.000 & 1.18e-03 & 0.563 \\
+\bottomrule
+\end{tabular}
+\end{sc}
+\end{small}
+\end{center}
+\end{table}
+
+\section{Cross-split FGI scores}\label{app:fgi}
+
+\cref{tab:fgi-all} gives the per-split, per-method FGI panel, derived from the per-split distributional metrics through the normalization defined in \cref{sec:method:metrics}. Higher FGI is farther from a real bootstrap, FGI=1 matches a moment-matched random baseline, and FGI$>$1 flags worse-than-random behavior on that metric.
+
+\begin{table}[ht]
+\caption{Cross-split FGI by method and metric.}
+\label{tab:fgi-all}
+\begin{center}
+\begin{small}
+\begin{sc}
+\begin{tabular}{llcccc}
+\toprule
+Split & Method & FGI-FPD & FGI-MMD & FGI-SWD & FGI-Cov \\
+\midrule
+Combined & real\_subsample & 0.000 & 0.000 & 0.000 & 0.000 \\
+Combined & synthetic\_dirichlet & 0.055 & 0.491 & 0.484 & 0.101 \\
+Combined & synthetic\_gmm & 0.012 & -0.024 & 0.034 & 0.456 \\
+Combined & synthetic\_prototype & 2.28 & 5.97 & 4.82 & 1.000 \\
+Combined & llm\_grounded (Llama) & 0.437 & 7.39 & 1.80 & 0.911 \\
+Combined & llm\_grounded (Qwen) & 0.463 & 8.84 & 1.85 & 0.905 \\
+Combined & random\_baseline & 1.000 & 1.000 & 1.000 & 1.000 \\
+\midrule
+MI & real\_subsample & 0.000 & 0.000 & 0.000 & 0.000 \\
+MI & synthetic\_dirichlet & 0.033 & 0.061 & 0.289 & 0.018 \\
+MI & synthetic\_gmm & 0.115 & 0.189 & 0.432 & 0.840 \\
+MI & synthetic\_prototype & 28.21 & 8.40 & 14.44 & 1.000 \\
+MI & llm\_grounded (Llama) & 0.395 & 8.71 & 1.20 & 0.914 \\
+MI & llm\_grounded (Qwen) & 0.455 & 9.55 & 1.24 & 0.933 \\
+MI & random\_baseline & 1.000 & 1.000 & 1.000 & 1.000 \\
+\midrule
+Software & real\_subsample & 0.000 & 0.000 & 0.000 & 0.000 \\
+Software & synthetic\_dirichlet & 0.057 & 0.518 & 0.556 & 0.079 \\
+Software & synthetic\_gmm & 0.027 & 0.014 & 0.148 & 0.479 \\
+Software & synthetic\_prototype & 3.51 & 7.30 & 6.51 & 1.000 \\
+Software & llm\_grounded (Llama) & 0.556 & 13.16 & 2.32 & 0.908 \\
+Software & llm\_grounded (Qwen) & 0.555 & 12.81 & 2.30 & 0.919 \\
+Software & random\_baseline & 1.000 & 1.000 & 1.000 & 1.000 \\
+\midrule
+VG & real\_subsample & 0.000 & 0.000 & 0.000 & 0.000 \\
+VG & synthetic\_dirichlet & 0.053 & 0.413 & 0.417 & 0.028 \\
+VG & synthetic\_gmm & 0.059 & 0.027 & 0.223 & 0.700 \\
+VG & synthetic\_prototype & 11.92 & 10.79 & 12.01 & 1.000 \\
+VG & llm\_grounded (Llama) & 0.521 & 10.69 & 1.71 & 0.936 \\
+VG & llm\_grounded (Qwen) & 0.564 & 12.50 & 1.85 & 0.951 \\
+VG & random\_baseline & 1.000 & 1.000 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{sc}
+\end{small}
+\end{center}
+\end{table}
+
+\section{Persona prompts}\label{app:prompts}
+
+The three persona-generation prompts and the SSR rating prompt are reproduced verbatim below. Slot names in braces are filled at runtime from per-persona attribute or seed-history dictionaries.
+
+\paragraph{(a) Free-form Demographic.}
+System prompt:
+\begin{quote}\ttfamily
+You are tasked with creating a realistic, detailed persona for a consumer. Generate a persona with the following demographic attributes. Be specific and avoid stereotypes. The persona should feel like a real individual with nuanced preferences.
+\end{quote}
+User prompt template:
+\begin{quote}\ttfamily
+Age: \{age\}. Gender: \{gender\}. Location: \{location\}. Occupation: \{occupation\}. Income bracket: \{income\}. Education: \{education\}. Write a 150 to 250 word persona for this person, including tastes, daily habits, and shopping priorities.
+\end{quote}
+
+\paragraph{(b) Free-form Backstory.}
+System prompt:
+\begin{quote}\ttfamily
+You are a creative writer generating a rich, detailed backstory for a consumer persona. The backstory should include life history, current situation, hobbies, values, and specific experiences that shape their purchasing preferences. Make this person feel real, complex, and unique.
+\end{quote}
+User prompt template:
+\begin{quote}\ttfamily
+Write a 200 to 300 word backstory for a consumer. Do not list demographic attributes; instead, weave them naturally into a narrative. End with a short paragraph on what kinds of products they tend to buy and why.
+\end{quote}
+
+\paragraph{(c) Behaviorally Grounded.}
+System prompt:
+\begin{quote}\ttfamily
+You are tasked with creating a realistic consumer persona based on a real person's purchase history. The following data shows their actual shopping behavior in \{category\_label\}. Generate a detailed persona that faithfully reflects this person's tastes, priorities, and decision-making style. Do NOT invent preferences that contradict the evidence. Stay grounded in what the data reveals.
+\end{quote}
+User prompt template:
+\begin{quote}\ttfamily
+Top-rated items by this user (rating, category, title, review snippet): \{top\_items\_block\}. Empirical rating distribution: \{rating\_hist\}. Total reviews: \{n\_reviews\}. Write a 150 to 250 word persona that explains this purchasing pattern. Mention concrete categories or products the user clearly favors.
+\end{quote}
+
+\paragraph{SSR rating prompt.}
+System prompt:
+\begin{quote}\ttfamily
+You are role-playing as the following person: \{persona\_description\}. You must respond ONLY from this person's perspective. Stay completely in character.
+\end{quote}
+User prompt template:
+\begin{quote}\ttfamily
+Based on your personal preferences, how likely would you be to purchase the following product? Title: \{item\_title\}. Category: \{item\_category\}. Description: \{item\_desc\}. Use a 1 to 5 scale where 1=Definitely would NOT buy, 2=Probably would not buy, 3=Might or might not buy, 4=Probably would buy, 5=Definitely would buy. Respond with ONLY a single number.
+\end{quote}
+
+\section{Algorithm: Persona embedding via SSR}\label{app:alg}
+
+\cref{alg:ssr-app} gives the SSR-then-optimize procedure that places each LLM persona into the same $\mathbb{R}^d$ as the real users. The encoder, the projector family, the logit scale, and the reference context $\bar{\mathbf{c}}$ are all frozen at the values learned during encoder training; only the per-persona mixture weight $\mathbf{w}$ is updated. The procedure is identical for all three persona conditions and uses the hyperparameters in \cref{tab:hparams-ssr}.
+
+\begin{algorithm}[ht]
+\caption{Persona embedding via SSR (full procedure).}
+\label{alg:ssr-app}
+\begin{algorithmic}
+\STATE {\bfseries Input:} persona description $D$, frozen sentence encoder $\phi$, frozen projectors $\{P_k\}_{k=1}^{K}$, frozen logit scale $e^{\sigma}$, reference context $\bar{\mathbf{c}}$, item pool $\mathcal{I}$, mixture temperature $\tau$
+\STATE {\bfseries Output:} persona embedding $\mathbf{u} \in \mathbb{R}^{d}$
+\STATE \textbf{Step 1.} Sample $M=100$ stratified probe items $\mathcal{P} \subset \mathcal{I}$ at head/torso/tail ratio 20/40/40 with $k$-means diversification inside each band.
+\STATE \textbf{Step 2.} For each $p \in \mathcal{P}$, query the LLM at $T{=}0.1$ with the SSR rating prompt conditioned on $D$, recording integer rating $r_p \in \{1,\dots,5\}$.
+\STATE \textbf{Step 3.} Build pair set $\mathcal{B} \leftarrow \{(a,b) : a,b \in \mathcal{P},\; r_a - r_b \geq 1\}$.
+\STATE \textbf{Step 4.} Initialize $\mathbf{w} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$.
+\FOR{$t = 1$ {\bfseries to} $200$}
+\STATE Compute $u_{\mathbf{w}}(\bar{\mathbf{c}}) = \sum_{k} \mathrm{softmax}(\mathbf{w}/\tau)_k\, P_k(\bar{\mathbf{c}})$.
+\STATE Compute $u_{\mathbf{w}}(\phi(t))$ for each item $t$ touched by $\mathcal{B}$.
+\STATE Compute $s_{\mathbf{w}}(a)$, $s_{\mathbf{w}}(b)$ via cosine score and $e^{\sigma}$ for $(a,b)\in\mathcal{B}$.
+\STATE $\mathcal{L}(\mathbf{w}) \leftarrow \sum_{(a,b)\in\mathcal{B}} -\log\mathrm{sig}\big(s_{\mathbf{w}}(a) - s_{\mathbf{w}}(b)\big)$.
+\STATE $\mathbf{w} \leftarrow \mathrm{Adam}\big(\mathbf{w},\, \nabla_{\mathbf{w}}\mathcal{L}\big)$ with lr $= 0.01$.
+\ENDFOR
+\STATE \textbf{Step 5.} {\bfseries Return} $\mathbf{u} \leftarrow \sum_{k} \mathrm{softmax}(\mathbf{w}/\tau)_k\, P_k(\bar{\mathbf{c}})$.
+\end{algorithmic}
+\end{algorithm}
+
+\section{UMAP visualization}\label{app:umap}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth, height=1.7in, keepaspectratio]{images/fig_umap_combined.png}
+\caption{UMAP \citep{mcinnes2018umap} projection of real users (gray) overlaid with the three synthetic baselines and the grounded LLM personas on the Combined split. Real users span the manifold; grounded LLM personas concentrate around a single mode close to the population centroid.}
+\label{fig:umap}
+\end{figure}
+
+\section{Paired distance distributions}\label{app:paired-dist}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth, height=1.7in, keepaspectratio]{images/fig_paired_distance_violin.pdf}
+\caption{Distribution of per-row paired cosine distance between each grounded persona and its seed user, by split and model. Mass concentrates well below the 0.3 threshold (mean 0.21 to 0.28), so personas land close to their own seed users even though the population coverage in \cref{fig:cov-homogeneity} is poor.}
+\label{fig:paired-dist}
+\end{figure}
+
+\section{Norm ratios}\label{app:norm-ratio}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth, height=1.7in, keepaspectratio]{images/fig_norm_ratio.pdf}
+\caption{Mean L2 norm of LLM persona embeddings divided by mean L2 norm of real users, per split and model. Ratios of 0.69 to 0.81 indicate persona vectors are systematically shorter than real users; together with high intra-cosine, this places personas inside a tight near-centroid cluster.}
+\label{fig:norm-ratio}
+\end{figure}

@@ -1,0 +1,126 @@
+{
+  "category": "Video_Games",
+  "n_real_total": 88779,
+  "n_real_subsample": 500,
+  "real_cosine_stats": {
+    "mean": 0.6649491190910339,
+    "std": 0.2739797532558441,
+    "median": 0.7075757384300232,
+    "min": -0.5925469994544983,
+    "max": 1.0,
+    "q25": 0.5350064635276794,
+    "q75": 0.8699367642402649
+  },
+  "metrics": [
+    {
+      "label": "real_subsample",
+      "n_samples": 500,
+      "fpd": 2.9263398712833268e-05,
+      "mmd": -0.00024008578358036825,
+      "mmd_p_value": 0.5049900199600799,
+      "coverage": 0.932,
+      "swd": 0.0002919386985465874,
+      "cosine_mean": 0.6748489141464233,
+      "cosine_std": 0.27759477496147156
+    },
+    {
+      "label": "synthetic_dirichlet",
+      "n_samples": 500,
+      "fpd": 0.0001473769814807934,
+      "mmd": 0.0139816170054744,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.906,
+      "swd": 0.0006613973030743962,
+      "cosine_mean": 0.7673666683067807,
+      "cosine_std": 0.19224312252199174
+    },
+    {
+      "label": "synthetic_gmm",
+      "n_samples": 500,
+      "fpd": 0.00016031975200352244,
+      "mmd": 0.0006848971889613642,
+      "mmd_p_value": 0.18562874251497005,
+      "coverage": 0.28,
+      "swd": 0.0004896400097581233,
+      "cosine_mean": 0.6667257768322677,
+      "cosine_std": 0.243594015632782
+    },
+    {
+      "label": "synthetic_prototype",
+      "n_samples": 500,
+      "fpd": 0.026530503140770757,
+      "mmd": 0.3711185417874109,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.01092256766551095,
+      "cosine_mean": 0.05109086579598092,
+      "cosine_std": 0.3226430547535767
+    },
+    {
+      "label": "llm_grounded",
+      "n_samples": 500,
+      "fpd": 0.0012825743161044697,
+      "mmd": 0.42994279652716594,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.046,
+      "swd": 0.0019287463942292682,
+      "cosine_mean": 0.9879207015037537,
+      "cosine_std": 0.015494388528168201
+    },
+    {
+      "label": "random_baseline",
+      "n_samples": 500,
+      "fpd": 0.002252475182613059,
+      "mmd": 0.0341694347832433,
+      "mmd_p_value": 0.001996007984031936,
+      "coverage": 0.0,
+      "swd": 0.0011771521304967433,
+      "cosine_mean": 0.5632525620915819,
+      "cosine_std": 0.0594574967011995
+    }
+  ],
+  "fgi": [
+    {
+      "label": "real_subsample",
+      "fgi_fpd": 0.0,
+      "fgi_mmd": 0.0,
+      "fgi_swd": 0.0,
+      "fgi_coverage": 0.0
+    },
+    {
+      "label": "synthetic_dirichlet",
+      "fgi_fpd": 0.05312745444374673,
+      "fgi_mmd": 0.4133072055286578,
+      "fgi_swd": 0.41736669507361485,
+      "fgi_coverage": 0.02789699570815453
+    },
+    {
+      "label": "synthetic_gmm",
+      "fgi_fpd": 0.05894910878025949,
+      "fgi_mmd": 0.02688160012998162,
+      "fgi_swd": 0.22333745069366273,
+      "fgi_coverage": 0.6995708154506438
+    },
+    {
+      "label": "synthetic_prototype",
+      "fgi_fpd": 11.92024976386472,
+      "fgi_mmd": 10.79232205080593,
+      "fgi_swd": 12.00911394164537,
+      "fgi_coverage": 1.0
+    },
+    {
+      "label": "llm_grounded",
+      "fgi_fpd": 0.563738878350549,
+      "fgi_mmd": 12.501856324191625,
+      "fgi_swd": 1.8490542919990907,
+      "fgi_coverage": 0.9506437768240343
+    },
+    {
+      "label": "random_baseline",
+      "fgi_fpd": 1.0,
+      "fgi_mmd": 1.0,
+      "fgi_swd": 1.0,
+      "fgi_coverage": 1.0
+    }
+  ]
+}

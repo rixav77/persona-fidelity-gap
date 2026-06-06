@@ -1,0 +1,71 @@
+\section{Method}\label{sec:method}
+
+We learn a low-dimensional preference embedding for real users, generate three families of LLM personas, place those personas into the same space using a Semantic Similarity Rating (SSR) protocol, and compare the populations through five distributional metrics and a unified Fidelity Gap Index (FGI). \cref{sec:method:embedding} covers the encoder, \cref{sec:method:personas} the three persona conditions, \cref{sec:method:ssr} the SSR procedure, and \cref{sec:method:metrics} the metrics and FGI.
+
+\subsection{Preference embedding}\label{sec:method:embedding}
+
+Let $\mathcal{U}=\{1,\dots,N\}$ index $N$ real users. We adapt the multi-prototype Bradley-Terry encoder of \citet{chen2025pal} to user-item review data, training the user representation by Bayesian Personalized Ranking (BPR) over pairwise rating gaps \citep{bradley1952rank, rendle2009bpr}. The backbone is a frozen sentence encoder $\phi:\text{text}\to\mathbb{R}^{384}$, instantiated as all-MiniLM-L6-v2 \citep{reimers2019sentence, huggingface2021minilm}; it maps any item or context text to a 384-dimensional embedding.
+
+Each user $i$ carries learnable mixture weights $\mathbf{w}_i \in \mathbb{R}^K$, and the model shares $K$ MLP projectors $P_k:\mathbb{R}^{384}\to\mathbb{R}^d$ across users. Given a context vector $\mathbf{c}=\phi(\text{text})\in\mathbb{R}^{384}$, the user representation is the convex combination
+\begin{equation}
+u_i(\mathbf{c}) = \sum_{k=1}^{K} \pi_{ik}\, P_k(\mathbf{c}), \qquad \boldsymbol{\pi}_i = \mathrm{softmax}(\mathbf{w}_i / \tau),
+\end{equation}
+with mixture temperature $\tau$. Items are scored using the same projector family applied to the item text $t$, with no per-item parameters. With normalization $\hat{\mathbf{v}} = \mathbf{v}/\lVert\mathbf{v}\rVert$, the score of item $t$ for user $i$ is
+\begin{equation}
+s(i, t) = \big\langle \widehat{u_i(\mathbf{c})},\; \widehat{u_i(\phi(t))}\big\rangle\, e^{\sigma},
+\end{equation}
+where $\sigma$ is a learnable scalar (CLIP-style logit temperature). For any pair of items $(a,b)$ rated by user $i$ with rating gap $r(i,a) - r(i,b) \geq 1$, training minimizes the cross-entropy preference loss
+\begin{equation}
+\mathcal{L}_{\text{CE}} = -\log \frac{e^{s(i,a)}}{e^{s(i,a)} + e^{s(i,b)}}.
+\end{equation}
+After training, real-user embeddings used downstream are extracted at a single reference context. Let $\bar{\mathbf{c}} = \frac{1}{|\mathcal{I}|}\sum_{t\in\mathcal{I}} \phi(t)$ be the mean over the item catalog $\mathcal{I}$; the frozen real-user embedding is
+\begin{equation}
+u_i^{*} = u_i(\bar{\mathbf{c}}) \in \mathbb{R}^{d}.
+\end{equation}
+With the context fixed, $u_i^{*}$ depends only on $\boldsymbol{\pi}_i$ and the shared projectors, so any two users differ only through their mixture weights.
+
+We use $K=4$, $d=128$, OneCycleLR, fp16 mixed precision, batch size 512, and 20 epochs. Hyperparameters were validated by held-out pairwise accuracy; the full configuration is in the appendix.
+
+\subsection{Three persona conditions}\label{sec:method:personas}
+
+We compare three persona-generation strategies that share the downstream pipeline. They are sampling protocols, not contributions of this work; we draw on earlier persona-prompting recipes \citep{ge2024scaling, zollo2025personalllm} and isolate the empirical question of how much each strategy preserves real preference structure. In every condition an open-weights chat model is prompted to emit a free-text persona, which is then embedded by SSR (\cref{sec:method:ssr}).
+
+\paragraph{Free-form Demographic prompting.} The LLM is given hard demographic attributes (age, gender, location, occupation, income, education) sampled from realistic marginal distributions, and is asked to write a 150 to 250 word persona. Decoding uses temperature $T{=}0.9$ and top-$p{=}0.95$. No item-level information enters the prompt.
+
+\paragraph{Free-form Backstory prompting.} The LLM is asked for a 200 to 300 word open-ended narrative under the same sampler. There are no attribute slots and no item history; the persona is constrained only by stylistic instructions.
+
+\paragraph{Behaviorally Grounded prompting.} A real user's top-20 highest-rated items are formatted into a textual profile with rating, category tag, truncated title, and truncated review snippet, alongside the empirical rating distribution. The LLM is asked for a 150 to 250 word persona that stays grounded in the evidence and does not invent preferences that contradict the listed history. We preserve the seed user-id, so every grounded persona is paired with the real user it was conditioned on; this enables paired evaluation downstream.
+
+The methodological contrast is that conditions (a) and (b) make no contact with observed behavior, while condition (c) does. Any fidelity difference between (c) and the free-form conditions is therefore attributable to behavioral grounding alone.
+
+\subsection{Persona embedding via Semantic Similarity Rating}\label{sec:method:ssr}
+
+To place each persona in the same $\mathbb{R}^d$ as real users, we recover its mixture weight by treating the persona as a black-box rater of probe items. We fix a probe set $\mathcal{P}$ of $M=100$ items drawn by stratified k-means clustering with three popularity strata (head, torso, tail by review count) at ratio 20/40/40, so the probes cover both common and niche regions of the catalog.
+
+Each persona is asked, for every probe $p\in\mathcal{P}$, "how likely would you be to purchase this product on a 1 to 5 scale?", at temperature 0.1 to suppress sampling noise. From the resulting Likert ratings $\{r_p\}_{p\in\mathcal{P}}$ we extract all pairs $(a,b)$ with $|r_a - r_b| \geq 1$, which matches the encoder's pair-mining rule.
+
+We then optimize the persona's mixture weight $\mathbf{w}\in\mathbb{R}^K$ on the same BPR-style cross-entropy loss the encoder used, with both the projectors $\{P_k\}$ and the sentence-embedding backbone $\phi$ held fixed. With $u_{\mathbf{w}}(\bar{\mathbf{c}}) = \sum_{k} \mathrm{softmax}(\mathbf{w}/\tau)_k\, P_k(\bar{\mathbf{c}})$ and $s_{\mathbf{w}}(t) = \big\langle \widehat{u_{\mathbf{w}}(\bar{\mathbf{c}})},\, \widehat{u_{\mathbf{w}}(\phi(t))}\big\rangle\, e^{\sigma}$, the persona's mixture weight is
+\begin{equation}
+\hat{\mathbf{w}} = \arg\min_{\mathbf{w}} \sum_{(a,b)} -\log \mathrm{sig}\!\big( s_{\mathbf{w}}(a) - s_{\mathbf{w}}(b) \big),
+\end{equation}
+where $\mathrm{sig}$ is the logistic function. We solve this with 200 steps of Adam at learning rate 0.01. The final persona embedding is $u_{\hat{\mathbf{w}}}(\bar{\mathbf{c}}) \in \mathbb{R}^{d}$, in the same space and at the same reference context as the frozen real-user embeddings $u_i^{*}$, so the two populations are directly comparable. Pseudocode is in \cref{alg:ssr-app}.
+
+\subsection{Distributional fidelity metrics and FGI}\label{sec:method:metrics}
+
+Given two equal-size sets of $d$-dimensional embeddings $X$ (real subsample) and $Y$ (synthetic or LLM personas), we report five distributional metrics: \textbf{Frechet Preference Distance (FPD)} \citep{heusel2017gans, kynkaanniemi2019improved}, the Frechet distance between Gaussian fits, $\mathrm{FPD}(X,Y) = \lVert \boldsymbol{\mu}_X - \boldsymbol{\mu}_Y\rVert^2 + \mathrm{Tr}\big(\boldsymbol{\Sigma}_X + \boldsymbol{\Sigma}_Y - 2(\boldsymbol{\Sigma}_X \boldsymbol{\Sigma}_Y)^{1/2}\big)$; \textbf{Maximum Mean Discrepancy (MMD)}, the unbiased squared MMD with a Gaussian kernel and a median-heuristic bandwidth \citep{gretton2012kernel}, with a permutation $p$-value at $B=500$; \textbf{Sliced Wasserstein Distance (SWD)} \citep{bonneel2015sliced}, the average 1-D Wasserstein distance over $L=500$ random unit-norm projections; \textbf{PRDC Coverage at $k=5$} \citep{naeem2020reliable}, the fraction of real points whose $k$-nearest-neighbor ball contains at least one synthetic point; and \textbf{intra-group cosine homogeneity}, the mean pairwise cosine on a 500-row sample of $Y$, used as a tightness diagnostic for collapse onto a centroid.
+
+These five metrics are not on the same scale, and a model can do well on one and poorly on another. We therefore rescale each through a shared reference frame, the \emph{Fidelity Gap Index} (FGI).
+
+Let $\mathcal{R}_{\text{boot}}$ be a held-out 500-row bootstrap of real users (an empirical floor), and $\mathcal{R}_{\text{rand}}$ a moment-matched Gaussian baseline at the real distribution's mean and per-coordinate standard deviation (an upper bound for "no preference structure"). For metrics where lower is closer to real (FPD, MMD, SWD), we set
+\begin{equation}
+\mathrm{FGI}_m(Y) = \frac{m(Y) - m(\mathcal{R}_{\text{boot}})}{m(\mathcal{R}_{\text{rand}}) - m(\mathcal{R}_{\text{boot}})}.
+\end{equation}
+For Coverage, where higher is closer to real, the numerator and denominator are reversed:
+\begin{equation}
+\mathrm{FGI}_{\text{Cov}}(Y) = \frac{\mathrm{Cov}(\mathcal{R}_{\text{boot}}) - \mathrm{Cov}(Y)}{\mathrm{Cov}(\mathcal{R}_{\text{boot}}) - \mathrm{Cov}(\mathcal{R}_{\text{rand}})}.
+\end{equation}
+Interpretation is uniform: $\mathrm{FGI}=0$ means $Y$ is indistinguishable from a real bootstrap on metric $m$, $\mathrm{FGI}=1$ means $Y$ is indistinguishable from random on $m$, and $\mathrm{FGI}>1$ means $Y$ is worse than moment-matched noise on that metric.
+
+The raw metrics live on different scales (FPD in squared embedding units, MMD in kernel-weighted units, SWD in projected length units, Coverage in $[0,1]$), so averaging or ranking them directly would be meaningless. Anchoring to a held-out real bootstrap and a moment-matched Gaussian gives every metric the same endpoints.
+
+\paragraph{Paired metrics for grounded personas.} Because grounded personas preserve the seed user-id, we report additional statistics on the one-to-one matching between persona and seed: per-row paired cosine and L2 distance, intra-group cosine on the matched real subset, and a paired rank-accuracy score on 10K random (user, item, item) triplets. We also compute a per-user Pearson rating correlation across 100 random items by querying both the real-user model and the persona on the same items. These paired diagnostics probe item-level fidelity that the population-level metrics above cannot.
