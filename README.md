@@ -8,7 +8,7 @@ ICML 2025 · Pluralistic Alignment Workshop
 
 ---
 
-We measure how faithfully LLM-generated personas reproduce the distribution of real human preferences. We learn a low-dimensional preference embedding for ~270K Amazon Reviews users via a multi-prototype Bradley-Terry encoder (**UserForge**), then embed LLM personas in the same space through a Semantic Similarity Rating (SSR) protocol. Even behaviorally grounded personas — seeded from a real user's purchase history — recover only **4.6–9.4% of real-user neighborhoods** (PRDC Coverage) despite strong item-level rank accuracy (0.72–0.85). Local fidelity does not buy global preference coverage.
+We measure how faithfully LLM-generated personas reproduce the distribution of real human preferences. We learn a low-dimensional preference embedding for ~268K Amazon Reviews users via a multi-prototype Bradley-Terry encoder (**UserForge**), then embed LLM personas in the same space through a Semantic Similarity Rating (SSR) protocol. Even behaviorally grounded personas — seeded from a real user's purchase history — recover only **4.6–9.4% of real-user neighborhoods** (PRDC Coverage) despite strong item-level rank accuracy (0.72–0.85). Local fidelity does not buy global preference coverage.
 
 ![Method overview](paper/images/diag-1.png)
 
@@ -18,14 +18,18 @@ We measure how faithfully LLM-generated personas reproduce the distribution of r
 
 Results are reported across four Amazon product splits (Musical Instruments, Software, Video Games, Combined) and two LLMs (Llama-3.1-8B-Instruct, Qwen3-4B-Instruct).
 
-| Condition | Coverage ↑ | Cosine homogeneity ↓ | FGI ↓ |
-|-----------|:---------:|:-------------------:|:-----:|
-| Real subsample (ceiling) | ~97% | 0.56–0.68 | 0.00 |
-| Dirichlet synthetic | ~96% | ~0.80 | ~0.05 |
-| GMM synthetic | ~90% | ~0.82 | ~0.12 |
-| LLM free-form (demographic) | 0–2% | 0.97–0.99 | >1.0 |
-| LLM free-form (backstory) | 0–2% | 0.96–0.99 | >1.0 |
-| **LLM grounded** | **4.6–9.4%** | **0.94–0.99** | **~0.95** |
+Numbers from Table 1 & 2 of the paper (Combined split / across 4 splits × 2 LLMs):
+
+| Condition | Coverage ↑ | Intra-group Cosine ↓ | FGI-Coverage ↓ |
+|-----------|:---------:|:-------------------:|:--------------:|
+| Real subsample (ceiling) | ~98.6% | 0.56–0.68† | 0.00 |
+| Dirichlet synthetic | ~88.6% | ~0.82 | ~0.10 |
+| GMM synthetic | ~53.6% | ~0.71 | ~0.46 |
+| LLM free-form (demographic) | 0% | ~0.98 | ~1.00 |
+| LLM free-form (backstory) | 0% | ~0.99 | ~1.00 |
+| **LLM grounded** | **4.6–9.4%** | **0.94–0.99** | **0.91–0.95** |
+
+† Matched intra-real cosine across splits; full pool ≈ 0.70. Rank accuracy for grounded personas: **0.72–0.85** (item-level). Per-user rating correlation: **0.57–0.84**.
 
 <p float="left">
   <img src="paper/images/fig_umap_combined.png" width="48%" />
