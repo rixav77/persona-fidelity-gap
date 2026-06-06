@@ -10,7 +10,7 @@ ICML 2025 · Pluralistic Alignment Workshop
 
 We measure how faithfully LLM-generated personas reproduce the distribution of real human preferences. We learn a low-dimensional preference embedding for ~270K Amazon Reviews users via a multi-prototype Bradley-Terry encoder (**UserForge**), then embed LLM personas in the same space through a Semantic Similarity Rating (SSR) protocol. Even behaviorally grounded personas — seeded from a real user's purchase history — recover only **4.6–9.4% of real-user neighborhoods** (PRDC Coverage) despite strong item-level rank accuracy (0.72–0.85). Local fidelity does not buy global preference coverage.
 
-![Method overview](paper/images/fig_overview.png)
+![Method overview](paper/images/diag-1.png)
 
 ---
 
